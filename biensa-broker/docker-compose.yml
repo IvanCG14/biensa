@@ -1,0 +1,24 @@
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: biensa-mosquitto
+    restart: unless-stopped
+    # Producción (por defecto): solo 8883.   Desarrollo: docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d
+    ports:
+      - "8883:8883"
+    environment:
+      MOSQ_CONF: mosquitto.conf
+    command: sh -c 'exec mosquitto -c /mosquitto/config/$${MOSQ_CONF}'
+    volumes:
+      - ./mosquitto/config:/mosquitto/config:ro
+      - ./mosquitto/certs:/mosquitto/certs:ro
+      - mosq-data:/mosquitto/data
+    healthcheck:
+      # Prueba de humo local: el puerto TLS acepta conexiones
+      test: ["CMD-SHELL", "nc -z localhost 8883 || exit 1"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  mosq-data:

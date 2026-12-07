@@ -1,0 +1,36 @@
+# Stack integrado Fase 3 + Fase 4.  Requiere Docker Compose >= 2.20 (directiva include).
+#   cp ../biensa-backend/.env.example ../biensa-backend/.env   (completar secretos)
+#   docker compose up -d --build
+#   https://localhost  (Caddy con CA local: confiar en su raíz o aceptar la advertencia en desarrollo)
+include:
+  - path: ../biensa-backend/docker-compose.yml      # db + backend (mismos servicios y red por defecto)
+
+services:
+  web:
+    build: ./biensa-frontend
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      BACKEND_INTERNAL_URL: http://backend:8000       # solo lo usa el servidor Next (BFF de sesión)
+      COOKIE_SECURE: "true"
+      QU_DRAFT_BANNER: ${QU_DRAFT_BANNER:-false}                 # false = ocultar [Borrador Kichwa] (reiniciar web)
+      CONSENT_LEGAL_PENDING: ${CONSENT_LEGAL_PENDING:-true}     # false = ocultar aviso de texto legal pendiente
+      CONSENT_VERSION: ${CONSENT_VERSION:-0.1-borrador}
+    expose: ["3000"]
+    depends_on: [backend]
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-localhost}        # producción: el dominio real (Let's Encrypt automático)
+    volumes:
+      - ./proxy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web, backend]
+
+volumes:
+  caddy_data:
+  caddy_config:

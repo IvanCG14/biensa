@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biensa.example/schema/payload-v1.json",
+  "title": "Biensa MQTT payloads v1",
+  "description": "Identidad del dispositivo = segmento {id} del TÓPICO (forzado por ACL con %u). Ningún payload lleva datos personales.",
+  "$defs": {
+    "record": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["b", "s", "u", "t", "h", "p", "rr", "cv", "e", "q", "f"],
+      "properties": {
+        "b":  {"type": "integer", "minimum": 1,  "description": "boot_id: contador de arranques (NVS)"},
+        "s":  {"type": "integer", "minimum": 0,  "description": "seq dentro del arranque. (device,b,s) es la clave única"},
+        "u":  {"type": "integer", "minimum": 0,  "description": "uptime en segundos"},
+        "t":  {"type": "integer", "minimum": 0,  "description": "UTC epoch (DS3231/SNTP). 0 = sin hora válida"},
+        "h":  {"type": "integer", "minimum": 0, "maximum": 3000, "description": "FC por ECG, bpm x10 (0 = sin dato)"},
+        "p":  {"type": "integer", "minimum": 0, "maximum": 3000, "description": "FC por PPG, bpm x10 (0 = sin dato)"},
+        "rr": {"type": "integer", "minimum": 0, "maximum": 65535, "description": "último RR en ms"},
+        "cv": {"type": "integer", "minimum": 0, "maximum": 1000, "description": "coef. variación de RR x1000"},
+        "e":  {"type": "integer", "minimum": 0, "maximum": 65535, "description": "pico RMS del EMG en la ventana (cuentas ADC)"},
+        "q":  {"type": "integer", "minimum": 0, "maximum": 100, "description": "calidad de señal 0..100"},
+        "f":  {"type": "integer", "minimum": 0, "maximum": 65535, "description": "bitmask de flags (ver README, bit0 = artefacto EMG)"}
+      }
+    },
+    "batch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "r"],
+      "properties": {
+        "v":  {"const": 1},
+        "bk": {"type": "integer", "minimum": 0, "description": "registros que quedan en el dispositivo tras este lote (solo sync)"},
+        "r":  {"type": "array", "minItems": 1, "maxItems": 16, "items": {"$ref": "#/$defs/record"}}
+      }
+    },
+    "alert": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "ev", "a", "b", "s", "t", "h", "q", "f"],
+      "properties": {
+        "v":  {"const": 1},
+        "ev": {"enum": [1, 2], "description": "1 = alerta nueva (flanco de subida), 2 = sigue activa (re-notificación cada 60 s)"},
+        "a":  {"type": "integer", "minimum": 1, "maximum": 112, "description": "máscara de alertas activas: 16=HR_HIGH 32=HR_LOW 64=IRREGULAR"},
+        "b":  {"type": "integer", "minimum": 1},
+        "s":  {"type": "integer", "minimum": 0},
+        "t":  {"type": "integer", "minimum": 0},
+        "h":  {"type": "integer", "minimum": 0, "maximum": 3000},
+        "q":  {"type": "integer", "minimum": 0, "maximum": 100},
+        "f":  {"type": "integer", "minimum": 0, "maximum": 65535}
+      }
+    },
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v", "st"],
+      "properties": {
+        "v":    {"const": 1},
+        "st":   {"enum": ["online", "offline"]},
+        "fw":   {"type": "string", "maxLength": 16},
+        "b":    {"type": "integer", "minimum": 1},
+        "bk":   {"type": "integer", "minimum": 0, "description": "backlog pendiente en Flash"},
+        "rssi": {"type": "integer", "minimum": -120, "maximum": 0},
+        "bat":  {"type": "integer", "minimum": 0, "maximum": 5000, "description": "mV de la LiPo (si se mide)"}
+      }
+    }
+  }
+}

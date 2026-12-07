@@ -1,0 +1,49 @@
+{
+  "devices": 20,
+  "seconds": 90,
+  "events": [
+    "reinicio de PostgreSQL en t+30s (dur\u00f3 1.6s, rc=0)",
+    "reinicio del broker en t+60s (dur\u00f3 0.9s, rc=0)"
+  ],
+  "converge_s": 1.4,
+  "latency_ms": {
+    "p50": 43.0300235748291,
+    "p95": 84.87606048583984,
+    "p99": 110.50724983215332
+  },
+  "missing_sample": [],
+  "unseen_live": {
+    "total": 41,
+    "inside_chaos_windows": 41,
+    "outside": 0,
+    "by_5s_bucket_from_start": {
+      "0": 41
+    },
+    "chaos_windows_from_start_s": [
+      [
+        30.0,
+        31.6
+      ],
+      [
+        60.0,
+        60.9
+      ]
+    ]
+  },
+  "expected": 1800,
+  "missing": 0,
+  "rejects": 0,
+  "live_sent": 1780,
+  "live_seen": 1739,
+  "listener_coverage": 0.977,
+  "unexplained_unseen": 0,
+  "p95_ms": 84.87606048583984,
+  "checks": {
+    "sin_perdidas": true,
+    "sin_rechazos_de_ingesta": true,
+    "latencia_p95_ok": true,
+    "cobertura_del_oyente_ok": true,
+    "sin_no_vistos_fuera_del_caos": true
+  },
+  "passed": true
+}

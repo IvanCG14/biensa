@@ -1,0 +1,33 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: biensa
+      POSTGRES_USER: biensa_owner
+      POSTGRES_PASSWORD: ${DB_OWNER_PASSWORD:?}
+      DB_INGEST_PASSWORD: ${DB_INGEST_PASSWORD:?}
+      DB_API_PASSWORD: ${DB_API_PASSWORD:?}
+      DB_IDENTITY_PASSWORD: ${DB_IDENTITY_PASSWORD:?}
+    volumes:
+      - pgdata:/var/lib/postgresql/data      # en producción: volumen sobre disco cifrado (LUKS / cifrado del proveedor)
+      - ./db/initdb.d:/docker-entrypoint-initdb.d:ro
+      - ./db/migrations:/migrations:ro
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U biensa_owner -d biensa"], interval: 5s, retries: 10 }
+    # sin 'ports': PostgreSQL solo es alcanzable desde la red interna de compose
+
+  backend:
+    build: .
+    restart: unless-stopped
+    depends_on: { db: { condition: service_healthy } }
+    env_file: .env
+    environment:
+      DB_INGEST_DSN: postgresql://biensa_ingest:${DB_INGEST_PASSWORD}@db:5432/biensa
+      DB_API_DSN: postgresql://biensa_api:${DB_API_PASSWORD}@db:5432/biensa
+      DB_IDENTITY_DSN: postgresql://biensa_identity:${DB_IDENTITY_PASSWORD}@db:5432/biensa
+    extra_hosts: ["broker.biensa.local:host-gateway"]    # el nombre debe coincidir con el SAN del certificado del broker
+    volumes: ["../biensa-broker/mosquitto/certs/ca.crt:/certs/ca.crt:ro"]
+    ports: ["127.0.0.1:8000:8000"]                        # exponer solo detrás de un proxy TLS (Caddy/Nginx)
+
+volumes:
+  pgdata:

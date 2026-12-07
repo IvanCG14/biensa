@@ -1,0 +1,16 @@
+{
+  "add": {
+    "patient": {
+      "title": "Mi salud", "code": "Tu código: {code}",
+      "noticeTitle": "Aviso", "noticeBody": "Tu equipo detectó un valor fuera de lo habitual. Consulta con tu promotor de salud.",
+      "deviceTitle": "Tu equipo", "deviceOnline": "Conectado", "deviceOffline": "Sin conexión. Enciéndelo y revisa el Wi-Fi.",
+      "deviceNone": "Aún no tienes un equipo asignado. Pídelo a tu promotor de salud.",
+      "liveTitle": "Latidos por minuto", "waiting": "Esperando datos…", "adjust": "Ajusta el sensor y los electrodos sobre la piel.",
+      "warmup": "Midiendo… espera unos segundos.", "lastUpdate": "Actualizado: {time}",
+      "trendTitle": "Últimos 5 minutos", "trendHelp": "La línea muestra cómo cambiaron tus latidos.", "trendEmpty": "Aún no hay suficientes datos.",
+      "historyTitle": "Días anteriores", "historyDay": "Día", "historyMinutes": "Minutos medidos", "historyAvg": "Promedio (latidos por minuto)",
+      "historyNotice": "Aviso", "historyNoticeYes": "Hubo un aviso", "historyEmpty": "Todavía no hay mediciones de días anteriores.",
+      "emergency": "Si sientes dolor en el pecho, falta de aire o mareo fuerte, llama al 911 o ve de inmediato a un centro de salud."
+    }
+  }
+}

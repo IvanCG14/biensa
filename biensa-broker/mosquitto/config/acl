@@ -1,0 +1,20 @@
+# ============================================================================
+#  Biensa - ACL de Mosquitto
+#  Principio: un dispositivo SOLO escribe en sus propios tópicos (%u = usuario = DEVICE_ID)
+#  y SOLO lee su tópico de comandos. No puede ver datos de otros dispositivos.
+# ============================================================================
+
+# ---- Backend consumidor (única identidad con lectura global) ----
+user backend
+topic read  biensa/v1/+/tele
+topic read  biensa/v1/+/alert
+topic read  biensa/v1/+/sync
+topic read  biensa/v1/+/status
+topic write biensa/v1/+/cmd
+
+# ---- Dispositivos: patrón común para todos los BIENSA-xxxx ----
+pattern write biensa/v1/%u/tele
+pattern write biensa/v1/%u/alert
+pattern write biensa/v1/%u/sync
+pattern write biensa/v1/%u/status
+pattern read  biensa/v1/%u/cmd

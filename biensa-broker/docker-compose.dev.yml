@@ -1,0 +1,10 @@
+# Override de DESARROLLO: abre además 1883 sin TLS y usa mosquitto.dev.conf
+services:
+  mosquitto:
+    ports:
+      - "8883:8883"
+      - "1883:1883"
+    environment:
+      MOSQ_CONF: mosquitto.dev.conf
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 1883 || exit 1"]

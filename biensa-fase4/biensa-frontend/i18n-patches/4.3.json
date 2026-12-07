@@ -1,0 +1,14 @@
+{
+  "add": {
+    "monitor": {
+      "title": "Monitoreo en tiempo real", "select": "Participante", "noAssigned": "No hay participantes con equipo asignado.", "goSubjects": "Ir a participantes",
+      "linkLive": "Enlace en vivo", "linkConnecting": "Conectando…", "linkClosed": "Enlace cerrado",
+      "pause": "Pausar", "resume": "Reanudar", "paused": "En pausa: la vista no avanza (los datos siguen llegando)",
+      "inspect": "Toca o pasa el cursor sobre una gráfica para ver el valor (en teclado: flechas ← →)", "noData": "Esperando datos…", "now": "ahora",
+      "signalInvalid": "Señal no válida: no se muestra frecuencia cardiaca", "movement": "Movimiento: lecturas poco fiables",
+      "markedInvalid": "Tramo no válido", "markedMovement": "Movimiento", "lastData": "Último dato: {time}",
+      "charts": { "hr": "Frecuencia cardiaca", "rr": "Intervalo RR", "cv": "Variabilidad (CV de RR)", "emg": "Actividad muscular", "quality": "Calidad de señal" }
+    }
+  },
+  "setEs": { "vitals.hrv": "Variabilidad (CV de RR)" }
+}

@@ -1,0 +1,31 @@
+# Un solo origen para web + API + WebSocket => sin CORS y cookies SameSite=Strict funcionan.
+{$SITE_ADDRESS:localhost} {
+	# Desarrollo: CA interna de Caddy. En producción con dominio público, borrar esta línea (ACME automático).
+	tls internal
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "DENY"
+		Referrer-Policy "no-referrer"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		# TODO(4.1): sustituir 'unsafe-inline' de script-src por nonces generados en middleware de Next
+		Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' wss:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+		-Server
+	}
+
+	# API REST: /api/v1/x  ->  backend:/x     (los datos clínicos nunca se cachean)
+	handle_path /api/v1/* {
+		header Cache-Control "no-store"
+		reverse_proxy backend:8000
+	}
+	# WebSocket (autenticación por primer mensaje; Caddy lo proxifica sin configuración extra)
+	handle /ws {
+		reverse_proxy backend:8000
+	}
+	# Todo lo demás (incluye /api/session/* = BFF de sesión de Next)
+	handle {
+		reverse_proxy web:3000
+	}
+}

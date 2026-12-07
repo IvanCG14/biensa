@@ -1,0 +1,18 @@
+{
+  "add": {
+    "alerts": {
+      "page": "Alertas", "status": "Estado", "statusPending": "Por atender", "statusAcked": "Atendidas", "statusAll": "Todas",
+      "source": "Origen", "sourceAll": "Todos", "sourceTopic": "En vivo", "sourceDerived": "Registrada sin conexión",
+      "ackSelected": "Confirmar seleccionadas ({n})", "selectAll": "Seleccionar todas", "loadMore": "Cargar más",
+      "empty": "No hay alertas con estos filtros", "ackedAt": "Atendida {date}", "pendingBadge": "Alertas por atender: {n}",
+      "soundOn": "Sonido de alertas: activado", "soundOff": "Sonido de alertas: desactivado", "soundLocked": "Sonido activado: toca la pantalla para habilitarlo",
+      "time": "Hora", "types": "Tipo", "hr": "Frecuencia cardiaca", "approxTime": "Hora aproximada", "reminder": "Re-aviso"
+    },
+    "identity": {
+      "hideIn": "Se ocultará en {s} s", "reason": "Motivo (sin datos personales)", "reasonHint": "Mínimo 10 caracteres. No escribas nombres ni documentos.",
+      "confirmPassword": "Tu contraseña", "eraseNotAllowed": "No tienes permiso para eliminar datos personales", "confirmMismatch": "El código no coincide",
+      "wrongPassword": "Contraseña incorrecta", "alreadyErased": "Los datos personales ya fueron eliminados", "none": "Sin identidad registrada",
+      "erasedNote": "Datos personales eliminados. Las mediciones se conservan sin identidad."
+    }
+  }
+}
